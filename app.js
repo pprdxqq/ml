@@ -12,7 +12,7 @@ function lily(axis){
  for(let k=0;k<6;k++){let width=k%2?.22:.33;
   for(let i=0;i<24;i++)for(let j=0;j<9;j++){let s=i/23,v=j/8*2-1,shape=Math.max(0,Math.sin(Math.PI*(.07+.93*s)))**.8,theta=(24+134*s)*Math.PI/180,r=.05+s*1.22*Math.sin(theta),y=s*1.22*Math.cos(theta)+.13*v*v*shape;
    let a=TAU*k/6+phase,across=v*shape*width,p=put([r*Math.cos(a)-across*Math.sin(a),y,r*Math.sin(a)+across*Math.cos(a)],f,o);
-   let blush=sm(.84,.24,Math.abs(v))*(.25+.75*sm(1,.6,s)),c=mix(WHITE,PINK,blush);c=mix(c,DEEP,.8*Math.exp(-(v/(.46-.22*s))**2)*sm(1,.5,s));if(s<.24)c=mix(c,[190,216,84],.3);
+   let blush=sm(.84,.24,Math.abs(v))*(.25+.75*sm(1,.6,s)),c=mix(WHITE,PINK,blush);c=mix(c,DEEP,.8*Math.exp(-((v/(.46-.22*s))**2))*sm(1,.5,s));if(s<.24)c=mix(c,[190,216,84],.3);
    add(p,0,c,s);
   }
  }
